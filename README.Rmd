@@ -24,8 +24,9 @@ The goal of mlpkg is to ...
 
 You can install the development version of mlpkg like so:
 
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+```{r}
+install.packages("pak")
+pak::pak("meganluby/mlpkg")
 ```
 
 ## Example
@@ -52,3 +53,39 @@ plot(pressure)
 ```
 
 In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+
+
+
+```{r}
+# Load the dataset
+imdb <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/imdb_top_1000.csv")
+
+# Save it to your package
+usethis::use_data(imdb)
+```
+
+```{r}
+usethis::use_r("summarize_ratings")
+```
+
+```{r}
+usethis::use_r("data")
+
+```
+
+```{r}
+devtools::document()
+devtools::load_all()
+
+# Try your function
+summarize_ratings(imdb)
+```
+
+
+
+```{r}
+devtools::document()
+devtools::build_readme()
+devtools::check()
+```
+
