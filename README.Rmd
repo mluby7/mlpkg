@@ -18,14 +18,28 @@ pak::pak("meganluby/mlpkg")
 ## Example
 
 This package includes the IMDB top 1000 movies dataset and a function to summarize ratings by genre:
+```{r}
+usethis::use_r("count_missing")
+```
+
+
+```{r}
+usethis::use_package("dplyr")
+```
+
 
 ```{r example, eval=FALSE}
 library(mlpkg)
 
 # Summarize IMDB ratings by genre
 summarize_ratings(imdb)
+
+
 ```
 
+```{r}
+count_missing(imdb)
+```
 
 
 
