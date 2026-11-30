@@ -2,89 +2,34 @@
 output: github_document
 ---
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.path = "man/figures/README-",
-  out.width = "100%"
-)
-```
-
 # mlpkg
 
-<!-- badges: start -->
-<!-- badges: end -->
-
-The goal of mlpkg is to ...
+Tools for analyzing movie data, including IMDB ratings summaries.
 
 ## Installation
 
-You can install the development version of mlpkg like so:
+You can install mlpkg from GitHub with:
 
-```{r}
+```r
 install.packages("pak")
 pak::pak("meganluby/mlpkg")
 ```
 
 ## Example
 
-This is a basic example which shows you how to solve a common problem:
+This package includes the IMDB top 1000 movies dataset and a function to summarize ratings by genre:
 
-```{r example}
+```{r example, eval=FALSE}
 library(mlpkg)
-## basic example code
-```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
-
-```{r cars}
-summary(cars)
-```
-
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-```{r pressure, echo = FALSE}
-plot(pressure)
-```
-
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
-
-
-
-```{r}
-# Load the dataset
-imdb <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/imdb_top_1000.csv")
-
-# Save it to your package
-usethis::use_data(imdb)
-```
-
-```{r}
-usethis::use_r("summarize_ratings")
-```
-
-```{r}
-usethis::use_r("data")
-
-```
-
-```{r}
-devtools::document()
-devtools::load_all()
-
-# Try your function
+# Summarize IMDB ratings by genre
 summarize_ratings(imdb)
 ```
 
 
 
+
 ```{r}
-devtools::document()
 devtools::build_readme()
 devtools::check()
 ```
