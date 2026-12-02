@@ -53,3 +53,4 @@ summarize_ratings <- function(data) {
   # Sort by mean rating descending
   results[order(-results$Mean), ]
 }
+

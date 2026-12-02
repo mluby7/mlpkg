@@ -11,4 +11,3 @@ count_missing <- function(data) {
   }
   colSums(is.na(data))
 }
-
