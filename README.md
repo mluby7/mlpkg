@@ -22,4 +22,5 @@ library(mlpkg)
 
 # Summarize IMDB ratings by genre
 summarize_ratings(imdb)
+count_missing(imdb)
 ```
